@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <title>GMSC</title>
+    <meta name="description" content="صفحة روابط سريعة عبر QR" />
+
+    <style>
+      :root {
+        --bg1: #0b1220;
+        --bg2: #0a2a43;
+        --card: rgba(255, 255, 255, 0.08);
+        --stroke: rgba(255, 255, 255, 0.12);
+        --text: #eaf2ff;
+        --muted: rgba(234, 242, 255, 0.72);
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Tahoma,
+          Arial,
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            1200px 600px at 15% 15%,
+            rgba(56, 189, 248, 0.25),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 85% 25%,
+            rgba(167, 139, 250, 0.22),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 500px at 40% 90%,
+            rgba(34, 197, 94, 0.18),
+            transparent 60%
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        overflow-x: hidden;
+      }
+
+      /* animated grain */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+        opacity: 0.35;
+        pointer-events: none;
+        animation: float 10s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 28px 16px 48px;
+      }
+
+      .card {
+        width: min(520px, 100%);
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.22),
+          rgba(167, 139, 250, 0.18),
+          rgba(34, 197, 94, 0.16)
+        );
+        filter: blur(28px);
+        z-index: -1;
+      }
+
+      header {
+        padding: 26px 22px 14px;
+        text-align: center;
+      }
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        margin: 0 auto 14px;
+
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .avatar img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        display: block;
+        border-radius: 50%;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .chips {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .chip {
+        font-size: 14px;
+        color: rgba(234, 242, 255, 0.88);
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .about {
+        margin-top: 14px;
+        padding: 14px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        text-align: right;
+      }
+
+      .about .headline {
+        margin: 0 0 10px;
+        font-size: 20px;
+        line-height: 1.8;
+        color: rgba(234, 242, 255, 0.92);
+        text-align: center;
+      }
+
+      .about ul {
+        margin: 0;
+        padding: 0 18px 0 0; /* RTL */
+        display: grid;
+        gap: 8px;
+      }
+
+      .about li {
+        color: rgba(234, 242, 255, 0.82);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      main {
+        padding: 16px 18px 22px;
+      }
+
+      .links {
+        display: grid;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        text-decoration: none;
+        color: var(--text);
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .link:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        flex: 0 0 auto;
+      }
+
+      .icon i {
+        font-size: 22px;
+        color: #ffffff;
+      }
+
+      .meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .title {
+        font-weight: 700;
+        font-size: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .desc {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        line-height: 1.6;
+      }
+
+      .arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        flex: 0 0 auto;
+      }
+
+      .arrow i {
+        font-size: 16px;
+        color: rgba(234, 242, 255, 0.9);
+      }
+
+      /* Accent gradients per item */
+      .link[data-accent="green"]::before,
+      .link[data-accent="blue"]::before,
+      .link[data-accent="violet"]::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        opacity: 0.22;
+        filter: blur(22px);
+        pointer-events: none;
+      }
+      .link[data-accent="green"]::before {
+        background: radial-gradient(
+          500px 120px at 20% 30%,
+          rgba(34, 197, 94, 0.55),
+          transparent 60%
+        );
+      }
+      .link[data-accent="blue"]::before {
+        background: radial-gradient(
+          500px 120px at 20% 30%,
+          rgba(56, 189, 248, 0.62),
+          transparent 60%
+        );
+      }
+      .link[data-accent="violet"]::before {
+        background: radial-gradient(
+          500px 120px at 20% 30%,
+          rgba(167, 139, 250, 0.62),
+          transparent 60%
+        );
+      }
+
+      footer {
+        padding: 14px 18px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(234, 242, 255, 0.7);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .tiny {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .tiny a {
+        color: rgba(234, 242, 255, 0.85);
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(234, 242, 255, 0.25);
+      }
+
+      .tiny a:hover {
+        border-bottom-color: rgba(234, 242, 255, 0.55);
+      }
+
+      .end-note {
+        text-align: center;
+        padding: 18px;
+        font-size: 17px;
+        color: rgba(234, 242, 255, 0.6);
+      }
+      .about.highlight {
+        margin-top: 18px;
+        padding: 18px 22px;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+
+        background: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.15),
+          rgba(167, 139, 250, 0.15),
+          rgba(34, 197, 94, 0.15)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .about.highlight .headline {
+        margin: 0;
+        font-size: 20px; /* أكبر */
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <header>
+          <div class="avatar" aria-label="Logo">
+            <img src="GMSC.png" alt="Logo" />
+          </div>
+
+          <h1>مجمع غوشة الطبي الجراحي</h1>
+
+          <!-- <div class="chips">
+            <span class="chip">📍 فلسطين</span>
+            <span class="chip">⚡ متاح للتواصل</span>
+            <span class="chip">🔗 روابط رسمية</span>
+          </div> -->
+
+          <div class="about highlight">
+            <p class="headline">أحدث خدمات الرعاية والتشخيص في المنطقة</p>
+          </div>
+        </header>
+
+        <main>
+          <div class="links">
+            <!-- Facebook -->
+            <a
+              class="link"
+              data-accent="blue"
+              href="https://www.facebook.com/gmsc.pal"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="left">
+                <span class="icon" aria-hidden="true">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </span>
+                <span class="meta">
+                  <span class="title">فيسبوك</span>
+                  <span class="desc">تابعنا على Facebook</span>
+                </span>
+              </span>
+              <span class="arrow" aria-hidden="true">
+                <i class="fa-solid fa-chevron-left"></i>
+              </span>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              class="link"
+              data-accent="violet"
+              href="https://www.instagram.com/ghoshehmedicalcentre?fbclid=IwY2xjawP5uP5leHRuA2FlbQIxMABicmlkETFzSHNPMFN0WW1jazlYUkp2c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHsiRDD4D2GjGb8_Ad-lPQ8gF1SNzSnxWe1AGfeEMzOoX4kI--5Ehof9L1ydQ_aem_r5_PVbRy4qpd-gJ1cSXEFQ"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="left">
+                <span class="icon" aria-hidden="true">
+                  <i class="fa-brands fa-instagram"></i>
+                </span>
+                <span class="meta">
+                  <span class="title">إنستقرام</span>
+                  <span class="desc">تابعنا على Instagram</span>
+                </span>
+              </span>
+              <span class="arrow" aria-hidden="true">
+                <i class="fa-solid fa-chevron-left"></i>
+              </span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a
+              class="link"
+              data-accent="green"
+              href="https://api.whatsapp.com/send?phone=972599600625"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="left">
+                <span class="icon" aria-hidden="true">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </span>
+                <span class="meta">
+                  <span class="title">واتساب</span>
+                  <span class="desc">تواصل مباشر</span>
+                </span>
+              </span>
+              <span class="arrow" aria-hidden="true">
+                <i class="fa-solid fa-chevron-left"></i>
+              </span>
+            </a>
+
+            <!-- Email -->
+            <!-- <a
+              class="link"
+              data-accent="blue"
+              href="mailto:you@example.com"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="left">
+                <span class="icon" aria-hidden="true">
+                  <i class="fa-solid fa-envelope"></i>
+                </span>
+                <span class="meta">
+                  <span class="title">إيميل</span>
+                  <span class="desc">you@example.com</span>
+                </span>
+              </span>
+              <span class="arrow" aria-hidden="true">
+                <i class="fa-solid fa-chevron-left"></i>
+              </span>
+            </a> -->
+
+            <!-- Location -->
+            <a
+              class="link"
+              data-accent="violet"
+              href="https://www.google.com/maps/place/مجمع+المنارة+التجاري%E2%80%AD/@31.9051414,35.2074802,19z/data=!3m1!4b1!4m6!3m5!1s0x151d2b0ef1a515ab:0x5cb61490935b48ac!8m2!3d31.9051403!4d35.2068365!16s%2Fg%2F11q361jtw1?entry=tts&g_ep=EgoyMDI1MDEyOS4xIPu8ASoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="left">
+                <span class="icon" aria-hidden="true">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+                <span class="meta">
+                  <span class="title">الموقع رام الله</span>
+                  <span class="desc"
+                    >مجمع المناره التجاري- ط6و7و8 امتداد جامع عبد الناصر</span
+                  >
+                </span>
+              </span>
+              <span class="arrow" aria-hidden="true">
+                <i class="fa-solid fa-chevron-left"></i>
+              </span>
+            </a>
+          </div>
+        </main>
+
+        <div class="end-note">مجمع غوشة الطبي الجراحي © 2026</div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
